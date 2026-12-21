@@ -1,6 +1,8 @@
 import pandas as pd
 from pathlib import Path
 
+from ingestion.config import DATASETS, RAW_DATA_DIR
+
 
 def extract_csv(file_path: Path) -> pd.DataFrame:
     """
@@ -39,3 +41,29 @@ def extract_csv(file_path: Path) -> pd.DataFrame:
     # Read the CSV into a Pandas DataFrame and return it.
     df = pd.read_csv(file_path)
     return df
+
+
+def extract_all_datasets() -> dict:
+    """
+    Extract all configured CSV datasets.
+
+    Iterates over the DATASETS mapping defined in config.py,
+    reads each CSV file using extract_csv(), and stores the
+    resulting DataFrames in a dictionary keyed by dataset name.
+
+    Returns
+    -------
+    dict
+        Dictionary mapping dataset names to their extracted
+        Pandas DataFrames.
+    """
+    extracted_data = {}
+    for dataset_name, filename in DATASETS.items():
+        file_path = RAW_DATA_DIR / filename
+        df = extract_csv(file_path)
+        extracted_data[dataset_name] = df
+        print(
+            f"Successfully extracted {dataset_name}: "
+            f"{len(df)} records"
+        )
+    return extracted_data
