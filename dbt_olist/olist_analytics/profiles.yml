@@ -1,0 +1,25 @@
+# dbt profiles.yml — Olist Analytics (Databricks adapter)
+#
+# Copy this file to ~/.dbt/profiles.yml and fill in your own values.
+# Never commit real credentials to GitHub.
+#
+# Connection details come from environment variables so secrets stay out
+# of version control. Populate these from .env before running dbt.
+#
+# Required environment variables (see .env.example):
+#   DATABRICKS_HOST
+#   DATABRICKS_HTTP_PATH
+#   DATABRICKS_TOKEN
+#   DATABRICKS_CATALOG
+
+olist_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: databricks
+      host: "{{ env_var('DATABRICKS_HOST') }}"
+      http_path: "{{ env_var('DATABRICKS_HTTP_PATH') }}"
+      token: "{{ env_var('DATABRICKS_TOKEN') }}"
+      catalog: "{{ env_var('DATABRICKS_CATALOG') }}"
+      schema: "{{ env_var('DBT_SCHEMA') }}"
+      threads: "{{ env_var('DBT_THREADS') | default(4) }}"

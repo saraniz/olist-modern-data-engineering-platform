@@ -1,0 +1,34 @@
+name: 'olist_analytics'
+version: '1.0.0'
+config-version: 2
+
+# dbt project for the Olist Modern Data Engineering Platform.
+# Transforms Silver Delta tables (Databricks) into staging, intermediate,
+# and mart models for analytics.
+
+profile: 'olist_analytics'
+
+model-paths: ["models"]
+analysis-paths: ["analysis"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+  - "logs"
+
+# dbt-databricks requires the model materialization to be a table or view
+# in the Databricks catalog. We default to table for marts and view for
+# staging models (configurable per model).
+models:
+  olist_analytics:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table

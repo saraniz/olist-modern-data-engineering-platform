@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: silver
+    # Unity Catalog / Databricks schema holding the cleaned Silver tables.
+    # These tables are produced by the Databricks Silver transformation
+    # notebook (notebooks/02_silver_transformation.ipynb).
+    catalog: workspace
+    schema: silver
+
+    tables:
+      - name: customers
+      - name: orders
+      - name: products
+      - name: order_items
+      - name: order_payments
+      - name: order_reviews
+      - name: sellers
+      - name: geolocation
+      - name: category_translation
