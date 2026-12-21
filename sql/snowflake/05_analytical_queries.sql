@@ -1,0 +1,45 @@
+-- 05_analytical_queries.sql
+-- Example analytical queries against the Snowflake RAW tables.
+-- These queries confirm the data is useful for business reporting.
+
+USE DATABASE OLIST_DW;
+USE SCHEMA RAW;
+
+-- Orders by status.
+SELECT
+    ORDER_STATUS,
+    COUNT(*) AS TOTAL_ORDERS
+FROM ORDERS
+GROUP BY ORDER_STATUS
+ORDER BY TOTAL_ORDERS DESC;
+
+-- Total payment value by payment type.
+SELECT
+    PAYMENT_TYPE,
+    COUNT(*) AS PAYMENT_RECORDS,
+    SUM(PAYMENT_VALUE) AS TOTAL_PAYMENT_VALUE
+FROM ORDER_PAYMENTS
+GROUP BY PAYMENT_TYPE
+ORDER BY TOTAL_PAYMENT_VALUE DESC;
+
+-- Orders per customer (top customers by order count).
+SELECT
+    CUSTOMER_ID,
+    COUNT(*) AS ORDER_COUNT
+FROM ORDERS
+GROUP BY CUSTOMER_ID
+ORDER BY ORDER_COUNT DESC
+LIMIT 10;
+
+-- Average review score.
+SELECT
+    AVG(REVIEW_SCORE) AS AVERAGE_REVIEW_SCORE
+FROM ORDER_REVIEWS
+WHERE REVIEW_SCORE IS NOT NULL;
+
+-- Products without category translation (flagged for review).
+SELECT COUNT(*) AS PRODUCTS_WITHOUT_TRANSLATION
+FROM PRODUCTS p
+LEFT JOIN CATEGORY_TRANSLATION c
+    ON p.PRODUCT_CATEGORY_NAME = c.PRODUCT_CATEGORY_NAME
+WHERE c.PRODUCT_CATEGORY_NAME IS NULL;
