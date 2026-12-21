@@ -29,6 +29,9 @@ def extract_csv(file_path: Path) -> pd.DataFrame:
     ValueError
         If the file is not a CSV file.
     """
+    # Coerce to Path so callers may pass a string or a Path object.
+    file_path = Path(file_path)
+
     # Fail fast if the source file does not exist.
     if not file_path.exists():
         raise FileNotFoundError(
