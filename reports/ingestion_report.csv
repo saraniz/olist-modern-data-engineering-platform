@@ -1,0 +1,10 @@
+dataset_name,source_file,ingestion_timestamp,row_count,column_count,status
+customers,olist_customers_dataset.csv,2026-12-21T12:10:34.960158+00:00,99441,5,SUCCESS
+geolocation,olist_geolocation_dataset.csv,2026-12-21T12:10:36.115187+00:00,1000163,5,SUCCESS
+order_items,olist_order_items_dataset.csv,2026-12-21T12:10:36.895281+00:00,112650,7,SUCCESS
+order_payments,olist_order_payments_dataset.csv,2026-12-21T12:10:37.204719+00:00,103886,5,SUCCESS
+order_reviews,olist_order_reviews_dataset.csv,2026-12-21T12:10:37.658866+00:00,99224,7,SUCCESS
+orders,olist_orders_dataset.csv,2026-12-21T12:10:38.231895+00:00,99441,8,SUCCESS
+products,olist_products_dataset.csv,2026-12-21T12:10:38.649018+00:00,32951,9,SUCCESS
+sellers,olist_sellers_dataset.csv,2026-12-21T12:10:38.707371+00:00,3095,4,SUCCESS
+category_translation,product_category_name_translation.csv,2026-12-21T12:10:38.717391+00:00,71,2,SUCCESS

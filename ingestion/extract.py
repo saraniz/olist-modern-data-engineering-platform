@@ -1,9 +1,10 @@
 import pandas as pd
 from pathlib import Path
 
-from ingestion.config import DATASETS, RAW_DATA_DIR
+from ingestion.config import DATASETS, INGESTED_DATA_DIR, RAW_DATA_DIR
 from ingestion.metadata import generate_metadata
 from ingestion.schemas import validate_schema
+from ingestion.utils import save_as_parquet
 
 
 def extract_csv(file_path: Path) -> pd.DataFrame:
@@ -86,6 +87,10 @@ def extract_all_datasets() -> tuple:
                 f"{dataset_name}: "
                 f"{validation['missing_columns']}"
             )
+
+        # Persist the validated dataset as Parquet.
+        output_path = INGESTED_DATA_DIR / f"{dataset_name}.parquet"
+        save_as_parquet(df, output_path)
 
         print(
             f"Successfully extracted {dataset_name}: "
