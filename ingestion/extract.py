@@ -3,6 +3,7 @@ from pathlib import Path
 
 from ingestion.config import DATASETS, RAW_DATA_DIR
 from ingestion.metadata import generate_metadata
+from ingestion.schemas import validate_schema
 
 
 def extract_csv(file_path: Path) -> pd.DataFrame:
@@ -73,6 +74,18 @@ def extract_all_datasets() -> tuple:
             df,
         )
         metadata_records.append(metadata)
+
+        # Fail-fast: stop the pipeline if the schema is invalid.
+        validation = validate_schema(
+            dataset_name,
+            df.columns.tolist(),
+        )
+        if not validation["valid"]:
+            raise ValueError(
+                f"Schema validation failed for "
+                f"{dataset_name}: "
+                f"{validation['missing_columns']}"
+            )
 
         print(
             f"Successfully extracted {dataset_name}: "
