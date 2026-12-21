@@ -1,0 +1,55 @@
+mermaid
+flowchart TD
+    %% Data sources
+    CSV[("Olist CSV Files<br/>data/raw/")]
+    
+    %% Ingestion
+    INGEST[/"Python Ingestion<br/>(Pandas + run_ingestion.py)"/]
+    PARQUET[("Parquet Files<br/>data/ingested/")]
+    
+    %% Databricks Lakehouse
+    BRONZE[("Bronze<br/>Raw Delta Tables")]
+    SILVER[("Silver<br/>Cleaned Delta Tables")]
+    GOLD[("Gold<br/>Star Schema<br/>Fact + Dim Tables")]
+    
+    %% dbt
+    DBT_STAGING["dbt Staging<br/>stg_* models"]
+    DBT_INT["dbt Intermediate<br/>int_* models"]
+    DBT_MARTS["dbt Marts<br/>dim_* / fact_*"]
+    
+    %% Airflow
+    AIRFLOW[/"Apache Airflow<br/>Orchestration DAG"/]
+    
+    %% Analytics
+    ANALYTICS[("Business Analytics<br/>Databricks Dashboards")]
+    
+    %% Flow
+    CSV --> INGEST
+    INGEST --> PARQUET
+    PARQUET --> BRONZE
+    BRONZE --> SILVER
+    SILVER --> GOLD
+    GOLD --> DBT_STAGING
+    DBT_STAGING --> DBT_INT
+    DBT_INT --> DBT_MARTS
+    DBT_MARTS --> ANALYTICS
+    
+    %% Airflow orchestration (dashed - coordinates, doesn't transform)
+    AIRFLOW -.->|orchestrates| INGEST
+    AIRFLOW -.->|orchestrates| BRONZE
+    AIRFLOW -.->|orchestrates| DBT_MARTS
+    
+    %% Styling
+    classDef source fill:#e1f5e1,stroke:#2e7d32,stroke-width:2px
+    classDef process fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    classDef storage fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
+    classDef transform fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    classDef orchestrate fill:#e0e0e0,stroke:#424242,stroke-width:2px,stroke-dasharray: 5 5
+    classDef analytics fill:#ffebee,stroke:#c62828,stroke-width:2px
+    
+    class CSV source
+    class INGEST,PARQUET process
+    class BRONZE,SILVER,GOLD storage
+    class DBT_STAGING,DBT_INT,DBT_MARTS transform
+    class AIRFLOW orchestrate
+    class ANALYTICS analytics
