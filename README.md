@@ -3,6 +3,10 @@
 An end-to-end data engineering project using Python, Pandas, PySpark,
 Databricks, Delta Lake, dbt, and Apache Airflow.
 
+## Architecture
+
+![System Architecture](End-to-End%20Olist%20Modern%20Data%20Engineering%20Architecture.jpg)
+
 ## Project Status
 
 Complete — all modules implemented:
